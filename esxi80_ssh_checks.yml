@@ -1,0 +1,18 @@
+---
+
+- name: Run SSH checks against ESXi 8.0 host
+  block:
+    - name: Run SSH checks against ESXi 8.0 host
+      ansible.builtin.shell: "{{ item.command }}"
+      register: ssh_check_results
+      changed_when: false
+      failed_when: false
+      loop: "{{ esxi80_ssh_checks }}"
+  vars:
+    esxi80_ssh_checks:
+    - vuln_id: 'V-258791'
+      command: 'stat -c "%s" /etc/vmware/settings'
+      pass_value: '0'
+    - vuln_id: 'V-258792'
+      command: "grep \"^vmx\\.log\" /etc/vmware/config || echo pass"
+      pass_value: "pass"

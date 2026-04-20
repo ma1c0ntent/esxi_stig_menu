@@ -1,0 +1,34 @@
+[
+  {
+    "Hostname": "192.168.10.133",
+    "DisplayName": "esxi8-01",
+    "ConnectionStatus": "Disconnected",
+    "ESXiVersion": "",
+    "ConnectionType": "",
+    "ErrorMessage": ""
+  },
+  {
+    "Hostname": "192.168.10.134",
+    "DisplayName": "esxi8-02",
+    "ConnectionStatus": "Disconnected",
+    "ESXiVersion": "",
+    "ConnectionType": "",
+    "ErrorMessage": ""
+  },
+  {
+    "Hostname": "192.168.10.135",
+    "DisplayName": "esxi8-03",
+    "ConnectionStatus": "Disconnected",
+    "ESXiVersion": "8.0",
+    "ConnectionType": "",
+    "ErrorMessage": ""
+  },
+  {
+    "Hostname": "192.168.10.136",
+    "DisplayName": "esxi9-01",
+    "ConnectionStatus": "Disconnected",
+    "ESXiVersion": "9.0",
+    "ConnectionType": "",
+    "ErrorMessage": "Host added to the list; ESXi 9.0; display name \"esxi9-01\"."
+  }
+]

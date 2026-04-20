@@ -1,0 +1,361 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{DynamicResource BrushBase}">
+
+    <Grid.ColumnDefinitions>
+        <!-- Left filters -->
+        <ColumnDefinition Width="220"/>
+        <ColumnDefinition Width="1"/>
+        <!-- Right rule list -->
+        <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!--  -->
+    <!--  LEFT  FILTER PANEL                                        -->
+    <!--  -->
+    <Grid Grid.Column="0" Background="{DynamicResource BrushMantle}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Padding="16,14,16,10"
+                BorderBrush="{DynamicResource BrushSurface0}" BorderThickness="0,0,0,1">
+            <TextBlock Text="Filters"
+                       Foreground="{DynamicResource BrushText}"
+                       FontSize="13"
+                       FontWeight="SemiBold"/>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" Padding="16,12">
+            <StackPanel>
+
+                <!-- ESXi Version -->
+                <TextBlock Text="ESXI VERSION"
+                           Foreground="{DynamicResource BrushOverlay0}"
+                           FontSize="10"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,8"/>
+
+                <CheckBox x:Name="ChkESXi9"
+                          Content="ESXi 9.0"
+                          Foreground="{DynamicResource BrushText}"
+                          IsChecked="False"
+                          Margin="0,0,0,6"
+                          Cursor="Hand"/>
+                <CheckBox x:Name="ChkESXi8"
+                          Content="ESXi 8.0"
+                          Foreground="{DynamicResource BrushText}"
+                          IsChecked="True"
+                          Margin="0,0,0,6"
+                          Cursor="Hand"/>
+                <CheckBox x:Name="ChkESXi7"
+                          Content="ESXi 7.0"
+                          Foreground="{DynamicResource BrushText}"
+                          IsChecked="False"
+                          Margin="0,0,0,16"
+                          Cursor="Hand"/>
+
+                <!-- Severity -->
+                <TextBlock Text="SEVERITY"
+                           Foreground="{DynamicResource BrushOverlay0}"
+                           FontSize="10"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,8"/>
+
+                <CheckBox x:Name="ChkCat1"
+                          Foreground="{DynamicResource BrushText}"
+                          IsChecked="True"
+                          Margin="0,0,0,6"
+                          Cursor="Hand">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Background="{DynamicResource BrushTintRed}" BorderBrush="{DynamicResource BrushRed}"
+                                BorderThickness="1" CornerRadius="4" Padding="6,1" Margin="0,0,6,0">
+                            <TextBlock Text="CAT I" Foreground="{DynamicResource BrushRed}" FontSize="10" FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock Text="Critical" Foreground="{DynamicResource BrushText}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </CheckBox>
+
+                <CheckBox x:Name="ChkCat2"
+                          Foreground="{DynamicResource BrushText}"
+                          IsChecked="True"
+                          Margin="0,0,0,6"
+                          Cursor="Hand">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Background="{DynamicResource BrushTintYellow}" BorderBrush="{DynamicResource BrushYellow}"
+                                BorderThickness="1" CornerRadius="4" Padding="6,1" Margin="0,0,6,0">
+                            <TextBlock Text="CAT II" Foreground="{DynamicResource BrushYellow}" FontSize="10" FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock Text="High" Foreground="{DynamicResource BrushText}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </CheckBox>
+
+                <CheckBox x:Name="ChkCat3"
+                          Foreground="{DynamicResource BrushText}"
+                          IsChecked="False"
+                          Margin="0,0,0,16"
+                          Cursor="Hand">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Background="{DynamicResource BrushTintBlue}" BorderBrush="{DynamicResource BrushBlue}"
+                                BorderThickness="1" CornerRadius="4" Padding="6,1" Margin="0,0,6,0">
+                            <TextBlock Text="CAT III" Foreground="{DynamicResource BrushBlue}" FontSize="10" FontWeight="SemiBold"/>
+                        </Border>
+                        <TextBlock Text="Medium" Foreground="{DynamicResource BrushText}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </CheckBox>
+
+                <!-- Bulk select -->
+                <Separator Background="{DynamicResource BrushSurface0}" Margin="0,0,0,12"/>
+                <Button x:Name="BtnSelectAll"
+                        Content="Select All Visible"
+                        Background="{DynamicResource BrushSurface0}"
+                        Foreground="{DynamicResource BrushBlue}"
+                        BorderThickness="0"
+                        Padding="10,7"
+                        Cursor="Hand"
+                        HorizontalAlignment="Stretch"
+                        Margin="0,0,0,6">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="6"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+                <Button x:Name="BtnDeselectAll"
+                        Content="Deselect All"
+                        Background="{DynamicResource BrushSurface0}"
+                        Foreground="{DynamicResource BrushSubtext0}"
+                        BorderThickness="0"
+                        Padding="10,7"
+                        Cursor="Hand"
+                        HorizontalAlignment="Stretch">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="6"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+
+    <!-- Divider -->
+    <Border Grid.Column="1" Background="{DynamicResource BrushSurface0}"/>
+
+    <!--  -->
+    <!--  RIGHT  RULE LIST                                          -->
+    <!--  -->
+    <Grid Grid.Column="2">
+        <Grid.RowDefinitions>
+            <!-- Search bar -->
+            <RowDefinition Height="Auto"/>
+            <!-- Rule grid -->
+            <RowDefinition Height="*"/>
+            <!-- Footer count -->
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Search -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource BrushMantle}"
+                BorderBrush="{DynamicResource BrushSurface0}"
+                BorderThickness="0,0,0,1"
+                Padding="16,10">
+            <TextBox x:Name="TxtSearch"
+                     Background="{DynamicResource BrushSurface0}"
+                     Foreground="{DynamicResource BrushText}"
+                     CaretBrush="{DynamicResource BrushText}"
+                     BorderBrush="{DynamicResource BrushSurface1}"
+                     BorderThickness="1"
+                     Padding="10,7"
+                     FontSize="12">
+                <TextBox.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="6"/>
+                    </Style>
+                </TextBox.Resources>
+            </TextBox>
+        </Border>
+
+        <!-- Rule DataGrid -->
+        <DataGrid Grid.Row="1"
+                  x:Name="RuleGrid"
+                  Background="{DynamicResource BrushMantle}"
+                  Foreground="{DynamicResource BrushText}"
+                  BorderThickness="0"
+                  RowBackground="{DynamicResource BrushMantle}"
+                  AlternatingRowBackground="{DynamicResource BrushBase}"
+                  HorizontalGridLinesBrush="{DynamicResource BrushSurface0}"
+                  VerticalGridLinesBrush="Transparent"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  SelectionMode="Single"
+                  GridLinesVisibility="Horizontal"
+                  ColumnHeaderHeight="36"
+                  RowHeight="36">
+
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background"      Value="{DynamicResource BrushSurface0}"/>
+                    <Setter Property="Foreground"      Value="{DynamicResource BrushSubtext0}"/>
+                    <Setter Property="Padding"         Value="12,0"/>
+                    <Setter Property="BorderThickness" Value="0"/>
+                    <Setter Property="FontSize"        Value="11"/>
+                    <Setter Property="FontWeight"      Value="SemiBold"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+
+            <DataGrid.Columns>
+
+                <!-- Selected checkbox -->
+                <DataGridTemplateColumn Header="" Width="44">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"
+                                      Cursor="Hand"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <!-- STIG ID -->
+                <DataGridTextColumn Header="STIG ID"
+                                    Binding="{Binding StigId}"
+                                    Width="160">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Padding"           Value="12,0"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="Foreground"        Value="{DynamicResource BrushBlue}"/>
+                            <Setter Property="FontFamily"        Value="Consolas"/>
+                            <Setter Property="FontSize"          Value="12"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <!-- VULN ID -->
+                <DataGridTextColumn Header="VULN ID"
+                                    Binding="{Binding VulnId}"
+                                    Width="140">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Padding"           Value="12,0"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="Foreground"        Value="{DynamicResource BrushSubtext0}"/>
+                            <Setter Property="FontFamily"        Value="Consolas"/>
+                            <Setter Property="FontSize"          Value="12"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <!-- Severity badge -->
+                <DataGridTemplateColumn Header="Severity" Width="90">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border Margin="8,4" CornerRadius="4" Padding="6,2"
+                                    HorizontalAlignment="Left" VerticalAlignment="Center">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Severity}" Value="CAT1">
+                                                <Setter Property="Background"  Value="{DynamicResource BrushTintRed}"/>
+                                                <Setter Property="BorderBrush" Value="{DynamicResource BrushRed}"/>
+                                                <Setter Property="BorderThickness" Value="1"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Severity}" Value="CAT2">
+                                                <Setter Property="Background"  Value="{DynamicResource BrushTintYellow}"/>
+                                                <Setter Property="BorderBrush" Value="{DynamicResource BrushYellow}"/>
+                                                <Setter Property="BorderThickness" Value="1"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding Severity}" Value="CAT3">
+                                                <Setter Property="Background"  Value="{DynamicResource BrushTintBlue}"/>
+                                                <Setter Property="BorderBrush" Value="{DynamicResource BrushBlue}"/>
+                                                <Setter Property="BorderThickness" Value="1"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <TextBlock Text="{Binding Severity}" FontSize="10" FontWeight="SemiBold">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Severity}" Value="CAT1">
+                                                    <Setter Property="Foreground" Value="{DynamicResource BrushRed}"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Severity}" Value="CAT2">
+                                                    <Setter Property="Foreground" Value="{DynamicResource BrushYellow}"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Severity}" Value="CAT3">
+                                                    <Setter Property="Foreground" Value="{DynamicResource BrushBlue}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <!-- Title -->
+                <DataGridTextColumn Header="Title"
+                                    Binding="{Binding Title}"
+                                    Width="*">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Padding"           Value="12,0"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="Foreground"        Value="{DynamicResource BrushText}"/>
+                            <Setter Property="TextTrimming"      Value="CharacterEllipsis"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <!-- Version -->
+                <DataGridTextColumn Header="Version"
+                                    Binding="{Binding ESXiVersion}"
+                                    Width="80">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Padding"           Value="12,0"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="Foreground"        Value="{DynamicResource BrushOverlay0}"/>
+                            <Setter Property="FontSize"          Value="11"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Footer count -->
+        <Border Grid.Row="2"
+                Background="{DynamicResource BrushMantle}"
+                BorderBrush="{DynamicResource BrushSurface0}"
+                BorderThickness="0,1,0,0"
+                Padding="16,8">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="TxtSelectedCount"
+                           Text="0 rules selected"
+                           Foreground="{DynamicResource BrushBlue}"
+                           FontWeight="SemiBold"
+                           FontSize="12"
+                           VerticalAlignment="Center"/>
+                <TextBlock Text=" of "
+                           Foreground="{DynamicResource BrushOverlay0}"
+                           FontSize="12"
+                           VerticalAlignment="Center"/>
+                <TextBlock x:Name="TxtTotalCount"
+                           Text="0 total"
+                           Foreground="{DynamicResource BrushOverlay0}"
+                           FontSize="12"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</Grid>
